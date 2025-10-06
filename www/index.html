@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PSB Rovigo Volley - Campionati</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { useState } = React;
+
+        function ExternalLinkIcon() {
+            return (
+                <svg className="w-5 h-5 text-gray-400 group-hover:text-indigo-600 ml-3 flex-shrink-0" 
+                     fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} 
+                          d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+            );
+        }
+
+        function AppCampionatiRovigo() {
+            const campionati = [
+                {
+                    nome: "Coppa Rovigo Femminile Fabio Volpe",
+                    link: "https://www.fipavrovigo.net/mobile/risultati.asp?CampionatoId=85486"
+                },
+                {
+                    nome: "Prima Divisione Femminile",
+                    link: "https://www.fipavrovigo.net/mobile/risultati.asp?CampionatoId=85674"
+                },
+                {
+                    nome: "Campionato Under 18 Femminile",
+                    link: "https://www.fipavrovigo.net/mobile/risultati.asp?CampionatoId=85766"
+                },
+                {
+                    nome: "Campionato Under 16 Femminile",
+                    link: "https://www.fipavrovigo.net/mobile/risultati.asp?CampionatoId=85439"
+                },
+                {
+                    nome: "Campionato Under 14 Femminile",
+                    link: "https://www.fipavrovigo.net/mobile/risultati.asp?CampionatoId=85909"
+                }
+            ];
+
+            const handleClick = (link, nome) => {
+                if (link === "#") {
+                    alert(`Link per "${nome}" non ancora configurato`);
+                } else {
+                    window.open(link, '_blank');
+                }
+            };
+
+            return (
+                <div className="min-h-screen bg-[#0780c0] p-4">
+                    <div className="max-w-md mx-auto">
+                        <div className="bg-white rounded-t-3xl shadow-lg p-6 mt-8">
+                            <div className="flex flex-col items-center">
+                                <img 
+                                    src="logo.png" 
+                                    alt="PSB Rovigo Volley Logo" 
+                                    className="w-24 h-24 mb-4"
+                                />
+                                <h1 className="text-2xl font-bold text-indigo-900 text-center">
+                                    PSB Rovigo Volley
+                                </h1>
+                                <p className="text-gray-600 text-center mt-2">Campionati Femminili</p>
+                            </div>
+                        </div>
+
+                        <div className="bg-white shadow-lg rounded-b-3xl overflow-hidden">
+                            {campionati.map((campionato, index) => (
+                                <button
+                                    key={index}
+                                    onClick={() => handleClick(campionato.link, campionato.nome)}
+                                    className="w-full p-5 border-b border-gray-100 hover:bg-indigo-50 transition-colors duration-200 flex items-center justify-between group"
+                                >
+                                    <span className="text-left font-medium text-gray-800 group-hover:text-indigo-700 flex-1">
+                                        {campionato.nome}
+                                    </span>
+                                    <ExternalLinkIcon />
+                                </button>
+                            ))}
+                        </div>
+
+                        <div className="mt-6 text-center">
+                            <p className="text-sm text-gray-600">
+                                Tocca un campionato per visualizzare i dettagli
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<AppCampionatiRovigo />, document.getElementById('root'));
+    </script>
+</body>
+</html>
